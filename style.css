@@ -1,0 +1,259 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* VARIÁVEIS FUTURISTAS */
+:root {
+    --pink-neon: #ff4d8d;
+    --green-neon: #3cffb4;
+    --glass: rgba(255, 255, 255, 0.15);
+    --glass-strong: rgba(255, 255, 255, 0.25);
+    --blur: blur(12px);
+    --radius: 24px;
+
+    --shadow-pink: 0 0 25px rgba(255, 77, 141, 0.45);
+    --shadow-green: 0 0 25px rgba(60, 255, 180, 0.45);
+}
+
+/* FUNDO */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    color: white;
+
+    background:
+    radial-gradient(circle at top, rgba(255,77,141,0.25), transparent 40%),
+    radial-gradient(circle at bottom, rgba(60,255,180,0.25), transparent 40%),
+    url("capivara-bg.jpg") center / cover no-repeat fixed;
+}
+
+/* TOPO */
+.topo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.topo h1 {
+    color: var(--pink-neon);
+    text-shadow: var(--shadow-pink);
+    font-size: 2.6rem;
+}
+
+.topo p {
+    margin-top: 6px;
+    opacity: 0.9;
+}
+
+/* BOTÃO CENTRAL */
+.acoes-centrais {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.btn-novo-dia {
+    border: none;
+    border-radius: 999px;
+    padding: 12px 30px;
+    font-weight: bold;
+    cursor: pointer;
+
+    background: var(--pink-neon);
+    color: white;
+    box-shadow: var(--shadow-pink);
+
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-novo-dia:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255,77,141,0.8);
+}
+
+/* GALERIA */
+.galeria {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.galeria h2 {
+    color: var(--pink-neon);
+    text-shadow: var(--shadow-pink);
+    margin-bottom: 20px;
+}
+
+/* MOLDURA DA FOTO */
+.moldura-foto {
+    width: 260px;
+    height: 260px;
+    margin: 0 auto;
+
+    background: var(--glass-strong);
+    backdrop-filter: var(--blur);
+    border-radius: 30px;
+    padding: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: var(--shadow-pink);
+    animation: glow 6s ease-in-out infinite;
+}
+
+/* FOTO */
+.foto-casal {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: opacity 0.8s ease-in-out;
+}
+
+/* CARDS */
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.card {
+    width: 320px;
+    padding: 25px;
+    text-align: center;
+
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    border-radius: var(--radius);
+
+    box-shadow:
+        var(--shadow-pink),
+        inset 0 0 0 1px rgba(255,255,255,0.2);
+
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        var(--shadow-green),
+        inset 0 0 0 1px rgba(255,255,255,0.3);
+}
+
+.card h2 {
+    color: var(--pink-neon);
+    margin-bottom: 10px;
+}
+
+/* TEXTAREA */
+textarea {
+    width: 100%;
+    height: 100px;
+    border-radius: 15px;
+    border: none;
+    padding: 12px;
+    resize: none;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+/* BOTÕES DOS CARDS */
+.botoes {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+button {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-weight: bold;
+    cursor: pointer;
+
+    background: var(--green-neon);
+    color: black;
+    box-shadow: var(--shadow-green);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px rgba(60,255,180,0.7);
+}
+
+/* ANIMAÇÃO NEON */
+@keyframes glow {
+    0% { box-shadow: var(--shadow-pink); }
+    50% { box-shadow: var(--shadow-green); }
+    100% { box-shadow: var(--shadow-pink); }
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+    .moldura-foto {
+        width: 220px;
+        height: 220px;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+.capivara-animada {
+    position: fixed;
+    bottom: 20px;
+    left: -200px;
+    width: 160px;
+    height: 120px;
+    background: url("capivara-walk.png") no-repeat center;
+    background-size: contain;
+    animation: capivaraAndando 30s ease-in-out infinite;
+    cursor: pointer;        /* mostra que é clicável */
+    z-index: 5;
+    opacity: 0.95;
+}
+
+/* animação de andar */
+@keyframes capivaraAndando {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+    50% {
+        transform: translateX(50vw) translateY(-6px);
+    }
+    100% {
+        transform: translateX(calc(100vw + 400px)) translateY(0);
+    }
+}
+.particula {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 77, 141, 0.8);
+    border-radius: 50%;
+    animation: flutuar 12s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes flutuar {
+    from {
+        transform: translateY(100vh) scale(0.6);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(-10vh) scale(1);
+        opacity: 1;
+    }
+}
+@keyframes subir {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-80px); opacity: 0; }
+}

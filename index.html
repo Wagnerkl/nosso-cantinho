@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Cantinho ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+    <h1>Nosso Cantinho ❤️</h1>
+    <div id="contador-juntos" class="contador">
+        Carregando nossa história...
+    </div>
+    <p id="data-atual" class="data"></p>
+    <p id="frase-amor"></p>
+</header>
+
+<div class="acoes-centrais">
+    <button class="btn-novo-dia" onclick="limparDia()">☀️ Começar Novo Dia</button>
+</div>
+
+<!-- GALERIA -->
+<section class="galeria">
+    <h2>Nossos Momentos ✨</h2>
+    <div class="moldura-foto">
+        <img id="foto-exibida" src="foto1.jpg" alt="Nossos Momentos" class="foto-casal">
+    </div>
+</section>
+
+<!-- CARDS -->
+<main class="container">
+    <section class="card">
+        <h2>Ela 🌸</h2>
+        <textarea id="status-ela" placeholder="Como foi seu dia?"></textarea>
+        <div class="botoes">
+            <button onclick="salvar('ela', 'cansada')">😫 Cansada</button>
+            <button onclick="salvar('ela', 'bem')">😊 Bem</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Ele 🚀</h2>
+        <textarea id="status-ele" placeholder="Como foi o trabalho?"></textarea>
+        <div class="botoes">
+            <button onclick="salvar('ele', 'cansado')">😫 Cansado</button>
+            <button onclick="salvar('ele', 'bem')">😊 Bem</button>
+        </div>
+    </section>
+</main>
+
+<!-- 🦫 CAPIVARA ANIMADA -->
+<div class="capivara-animada" onclick="capivaraLove()"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
