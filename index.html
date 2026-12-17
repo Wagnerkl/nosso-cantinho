@@ -3,55 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff4d8d">
     <title>Nosso Cantinho ❤️</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/img/icon-192.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<div id="aviso-especial" class="aviso-especial" hidden></div>
+
 <header class="topo">
     <h1>Nosso Cantinho ❤️</h1>
-    <div id="contador-juntos" class="contador">
-        Carregando nossa história...
-    </div>
-    <p id="data-atual" class="data"></p>
+    <div id="contador-juntos" class="contador" aria-live="polite">Carregando nossa história...</div>
+    <p id="proximo-marco"></p>
+    <p id="data-atual"></p>
     <p id="frase-amor"></p>
 </header>
 
-<div class="acoes-centrais">
-    <button class="btn-novo-dia" onclick="limparDia()">☀️ Começar Novo Dia</button>
-</div>
-
-<!-- GALERIA -->
 <section class="galeria">
     <h2>Nossos Momentos ✨</h2>
     <div class="moldura-foto">
-        <img id="foto-exibida" src="foto1.jpg" alt="Nossos Momentos" class="foto-casal">
+        <img id="foto-exibida" src="assets/img/foto1.webp" alt="Foto do casal" class="foto-casal">
     </div>
 </section>
 
-<!-- CARDS -->
 <main class="container">
-    <section class="card">
+    <section class="card" data-quem="ela">
         <h2>Ela 🌸</h2>
+        <label for="status-ela" class="sr-only">Como foi o dia dela?</label>
         <textarea id="status-ela" placeholder="Como foi seu dia?"></textarea>
         <div class="botoes">
-            <button onclick="salvar('ela', 'cansada')">😫 Cansada</button>
-            <button onclick="salvar('ela', 'bem')">😊 Bem</button>
+            <button type="button" data-humor="cansada">😫 Cansada</button>
+            <button type="button" data-humor="bem">😊 Bem</button>
         </div>
     </section>
 
-    <section class="card">
+    <section class="card" data-quem="ele">
         <h2>Ele 🚀</h2>
+        <label for="status-ele" class="sr-only">Como foi o dia dele?</label>
         <textarea id="status-ele" placeholder="Como foi o trabalho?"></textarea>
         <div class="botoes">
-            <button onclick="salvar('ele', 'cansado')">😫 Cansado</button>
-            <button onclick="salvar('ele', 'bem')">😊 Bem</button>
+            <button type="button" data-humor="cansado">😫 Cansado</button>
+            <button type="button" data-humor="bem">😊 Bem</button>
         </div>
     </section>
 </main>
 
-<!-- 🦫 CAPIVARA ANIMADA -->
-<div class="capivara-animada" onclick="capivaraLove()"></div>
+<section class="historico">
+    <h2>Dias anteriores 📖</h2>
+    <ul id="lista-historico"><li class="vazio">Os registros de cada dia vão aparecendo aqui.</li></ul>
+    <button type="button" id="btn-limpar" class="btn-sec">Limpar registro de hoje</button>
+</section>
+
+<button type="button" class="capivara-animada" id="capivara" aria-label="Fazer carinho na capivara"></button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="script.js"></script>
 </body>
